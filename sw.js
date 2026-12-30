@@ -1,4 +1,4 @@
-const CACHE_NAME = "xmas-game-2027-v2";
+const CACHE_NAME = "xmas-game-2027-v3";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", (event) => {
@@ -17,12 +17,18 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
+// الشبكة أولاً: دايماً يسحب أحدث نسخة لما يكون فيه نت، ويرجع للكاش لما يفصل النت
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request).catch(() => caches.match("./index.html"));
-    })
+    fetch(event.request)
+      .then((response) => {
+        if (response && response.ok && event.request.url.startsWith(self.location.origin)) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
+        }
+        return response;
+      })
+      .catch(() => caches.match(event.request).then((c) => c || caches.match("./index.html")))
   );
 });
