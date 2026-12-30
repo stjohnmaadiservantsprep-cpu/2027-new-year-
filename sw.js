@@ -1,4 +1,4 @@
-const CACHE_NAME = "xmas-game-2027-v1";
+const CACHE_NAME = "xmas-game-2027-v2";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", (event) => {

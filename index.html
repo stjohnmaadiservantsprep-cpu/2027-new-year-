@@ -2690,12 +2690,8 @@
     }
 
     function updateFsButton() {
-      const isStandalone = window.matchMedia?.("(display-mode: standalone)").matches || window.navigator.standalone;
-      if (isStandalone) {
-        fullscreenBtn.style.display = "none";
-        return;
-      }
       const inFs = Boolean(getFsElement());
+      fullscreenBtn.style.display = "inline-flex";
       fullscreenBtn.textContent = inFs ? "✕ إنهاء ملء الشاشة" : "⛶ ملء الشاشة";
       fullscreenBtn.classList.toggle("active-toggle", inFs);
     }
