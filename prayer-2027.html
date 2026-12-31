@@ -20,7 +20,7 @@
       --navy-soft: #2c405e;
       --gold: #a67d2d;
       --gold-light: #ceb06c;
-      --quote-gold: #7f5a12;
+      --gold-pale: #e2cfa2;
     }
 
     * {
@@ -31,7 +31,6 @@
 
     html, body {
       width: 13.333in;
-      height: 7.5in;
       margin: 0;
       padding: 0;
       background: var(--bg-ivory);
@@ -39,7 +38,6 @@
       color: var(--navy);
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
-      overflow: hidden;
     }
 
     .page {
@@ -48,32 +46,39 @@
       height: 7.5in;
       background:
         radial-gradient(circle at 50% 48%, #fffdf8 0%, #faf4e7 65%, var(--bg-cream) 100%);
-      padding: 0.3in 0.42in 0.32in;
+      padding: 0.44in 0.56in 0.5in;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
       overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+      break-after: auto;
     }
 
     /* الإطار الذهبي المزدوج الفخم */
     .frame-outer {
       position: absolute;
-      inset: 0.16in;
+      inset: 0.2in;
       border: 2.2px solid var(--gold);
       pointer-events: none;
     }
     .frame-inner {
       position: absolute;
-      inset: 0.24in;
+      inset: 0.29in;
       border: 1px solid var(--gold-light);
       pointer-events: none;
     }
 
     .corner {
       position: absolute;
-      width: 14px;
-      height: 14px;
+      width: 15px;
+      height: 15px;
       border: 1.5px solid var(--gold);
       background: var(--bg-ivory);
       transform: rotate(45deg);
@@ -85,10 +90,10 @@
       inset: 3px;
       background: var(--gold-light);
     }
-    .corner.tl { top: calc(0.16in - 7px); left: calc(0.16in - 7px); }
-    .corner.tr { top: calc(0.16in - 7px); right: calc(0.16in - 7px); }
-    .corner.bl { bottom: calc(0.16in - 7px); left: calc(0.16in - 7px); }
-    .corner.br { bottom: calc(0.16in - 7px); right: calc(0.16in - 7px); }
+    .corner.tl { top: calc(0.2in - 7.5px); left: calc(0.2in - 7.5px); }
+    .corner.tr { top: calc(0.2in - 7.5px); right: calc(0.2in - 7.5px); }
+    .corner.bl { bottom: calc(0.2in - 7.5px); left: calc(0.2in - 7.5px); }
+    .corner.br { bottom: calc(0.2in - 7.5px); right: calc(0.2in - 7.5px); }
 
     /* الترويسة */
     .header {
@@ -97,48 +102,55 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 2px;
+      gap: 4px;
     }
 
     .header-row {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 18px;
+      gap: 20px;
     }
 
     .cross-head {
-      width: 40px;
-      height: 40px;
+      width: 48px;
+      height: 48px;
       color: var(--gold);
       flex-shrink: 0;
     }
 
+    .cross-top-sm {
+      width: 34px;
+      height: 34px;
+      color: var(--gold);
+      margin-top: -6px;
+    }
+
     .title {
-      font-size: 38px;
+      font-size: 48px;
       font-weight: 700;
       color: var(--navy);
-      line-height: 1.15;
+      line-height: 1.18;
     }
 
     .basmala {
-      font-size: 21px;
-      color: var(--quote-gold);
+      font-size: 25px;
+      color: var(--navy-soft);
       font-weight: 700;
-      line-height: 1.3;
+      line-height: 1.35;
     }
 
     .div-row {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      width: 82%;
-      margin: 3px auto 0;
+      gap: 14px;
+      width: 78%;
+      margin: 6px auto 0;
     }
     .div-row.inner {
-      width: 48%;
-      margin: 1px auto;
+      width: 50%;
+      margin: 4px auto;
     }
     .line {
       flex: 1;
@@ -149,20 +161,20 @@
       background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
     }
     .gem {
-      width: 6.5px;
-      height: 6.5px;
+      width: 7px;
+      height: 7px;
       background: var(--gold);
       transform: rotate(45deg);
       flex-shrink: 0;
     }
     .mini-cross {
-      width: 15px;
-      height: 15px;
+      width: 17px;
+      height: 17px;
       color: var(--gold);
       flex-shrink: 0;
     }
 
-    /* جسم الصلاة كبير وواضح جداً بعرض الصفحة بالكامل */
+    /* نص الصلاة كبير جداً وواضح بعرض الصفحة بالكامل */
     .body-wrap {
       width: 100%;
       flex: 1;
@@ -171,20 +183,26 @@
       justify-content: space-evenly;
       align-items: center;
       text-align: center;
-      padding: 4px 0;
+      padding: 6px 0;
     }
 
     .stanza {
       width: 100%;
-      font-size: 25.5px;
+      font-size: 28.5px;
       font-weight: 400;
-      line-height: 1.48;
+      line-height: 1.62;
       color: var(--navy);
     }
 
+    .stanza.page1 {
+      font-size: 31px;
+      line-height: 1.68;
+    }
+
+    /* نفس اللون العادي للنص بدون أصفر */
     .quote {
       font-weight: 700;
-      color: var(--quote-gold);
+      color: var(--navy);
     }
 
     /* الختام */
@@ -194,17 +212,36 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 4px;
+      gap: 6px;
+      margin-bottom: 6px;
     }
 
     .closing-text {
-      font-size: 23.5px;
+      font-size: 27px;
       font-weight: 700;
       color: var(--navy);
-      line-height: 1.45;
+      line-height: 1.56;
     }
-    .closing-amen {
-      color: var(--quote-gold);
+
+    /* مؤشر صفحتين ناعم جداً */
+    .dots {
+      position: absolute;
+      bottom: 0.36in;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      direction: ltr;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold-pale);
+    }
+    .dot.active {
+      background: var(--gold);
+      transform: scale(1.25);
     }
   </style>
 </head>
@@ -230,12 +267,12 @@
     </defs>
   </svg>
 
-  <main class="page">
+  <!-- الصفحة الأولى -->
+  <section class="page">
     <div class="frame-outer"></div>
     <div class="frame-inner"></div>
     <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
 
-    <!-- الترويسة -->
     <header class="header">
       <div class="header-row">
         <svg class="cross-head"><use href="#coptic-cross"/></svg>
@@ -250,11 +287,9 @@
       </div>
     </header>
 
-    <!-- نص الصلاة بعرض الصفحة بالكامل وبفواصل بسيطة بدون عناوين -->
     <section class="body-wrap">
-      <p class="stanza">
-        نشكرك يا رب، لأنك أحييتنا حتى هذه اللحظة، ورافقَتنا مراحمك وعنايتك في كل يومٍ من العام الذي مضى.<br />
-        نشكرك على كل نعمةٍ وهبتنا إياها، وعلى كل ضيقةٍ حملتنا فيها، لأنك إلهنا الصالح الذي لا يترك أولاده أبداً.
+      <p class="stanza page1">
+        نشكرك يا رب لأنك أحييتنا لحد اللحظة دي، وأهديتنا السنة اللي عدّت عشان نباركك فيها.
       </p>
 
       <div class="div-row inner">
@@ -263,11 +298,10 @@
         <span class="line soft"></span>
       </div>
 
-      <p class="stanza">
-        وها نحن نستقبل عاماً جديداً، فاجعله يا رب عاماً مباركاً نقياً نرضيك فيه، تحلّ فيه بروحك القدوس وتشترك في العمل معنا.<br />
-        أمسك بأيدينا وقُد أفكارنا من أول العام إلى آخره، ولا تسمح أن نلوّثه بخطيةٍ أو ضعف، بل لنصمت نحن وتعمل أنت فينا،<br />
-        حتى نقول مع يوحنا البشير:
-        <span class="quote">«كلُّ شيءٍ به كان، وبغيره لم يكن شيءٌ ممّا كان».</span>
+      <p class="stanza page1">
+        وخلّي يا رب السنة الجديدة سنة مباركة ونقية نرضيك فيها، تحلّ فيها بروحك القدوس وتشترك في العمل معانا.<br />
+        امسك بإيدينا وقُد أفكارنا من أولها لآخرها، حتى يكون العام ده ليك وتستريح فيه،<br />
+        وما تسمحش نلوّثه بخطية أو نجاسة.
       </p>
 
       <div class="div-row inner">
@@ -276,37 +310,58 @@
         <span class="line soft"></span>
       </div>
 
-      <p class="stanza">
-        وليكن هذا العام يا رب عاماً سعيداً، اطبع فيه بسمةً على كل وجه، وفرّح فيه كل قلب، وأنعم على الكل بالسلام والراحة.<br />
-        ادخل بنعمتك في التجارب وأعطِ المجرَّبين معونةً، ورزقاً للمعوزين، وشفاءً للمرضى، وعزاءً للحزانى.<br />
-        لسنا نسأل من أجل أنفسنا فقط بل من أجل الكل؛ من أجل كنيستك المقدسة وكلمتك، ومن أجل بلادنا وسلام العالم أجمع.
-      </p>
-
-      <div class="div-row inner">
-        <span class="line soft"></span>
-        <svg class="mini-cross"><use href="#coptic-cross"/></svg>
-        <span class="line soft"></span>
-      </div>
-
-      <p class="stanza">
-        اجعله يا رب عاماً مثمراً كلُّه خير، ولا تسمح أن تضيع فيه لحظةٌ واحدةٌ بلا فائدة؛<br />
-        املأ حياتنا وخدمتنا بنشاطٍ وبركةٍ وإنتاجٍ مقدس، وأعطنا شركة الروح القدس في كل أعمالنا.
+      <p class="stanza page1">
+        اشترك يا رب في كل عمل نعمله، بل خلّينا نسكت إحنا وتعمل إنت كل حاجة،<br />
+        عشان نفرح بكل اللي بتعمله ونقول مع يوحنا البشير:
+        <span class="quote">«كل شيء به كان، وبغيره لم يكن شيء مما كان».</span>
       </p>
     </section>
 
-    <!-- الختام -->
+    <div class="dots"><span class="dot active"></span><span class="dot"></span></div>
+  </section>
+
+  <!-- الصفحة الثانية -->
+  <section class="page">
+    <div class="frame-outer"></div>
+    <div class="frame-inner"></div>
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+
+    <svg class="cross-top-sm"><use href="#coptic-cross"/></svg>
+
+    <section class="body-wrap">
+      <p class="stanza">
+        وخليها يا رب سنة سعيدة، ارسم بسمة على كل وش وفرّح كل قلب، وأنعم على الكل بالسلام والراحة.<br />
+        ادخل بنعمتك في التجارب وادي المجرَّبين معونة، وادي رزق للمعوزين، وشفاء للمرضى، وعزاء للحزانى.<br />
+        إحنا مش بنسأل عشان نفسنا بس، إنما بنسأل عشان الكل لأنهم ليك؛ خلقتهم عشان يتمتعوا بيك، فأسعدهم بيك.<br />
+        بنسألك عشان الكنيسة وكرازتك وكلمتك توصل لكل قلب، وعشان بلادنا وسلام العالم، لكي يأتي ملكوتك في كل موضع.
+      </p>
+
+      <div class="div-row inner">
+        <span class="line soft"></span>
+        <svg class="mini-cross"><use href="#coptic-cross"/></svg>
+        <span class="line soft"></span>
+      </div>
+
+      <p class="stanza">
+        اجعلها يا رب سنة مثمرة كلها خير؛ كل يوم فيها له عمله، ولكل ساعة عملها، وما تسمحش تكون فيها لحظة واحدة بلا فايدة.<br />
+        املا حياتنا فيها نشاط وعمل وإنتاج مقدس، وادينا بركة التعب المنتج المقدس، وادينا شركة الروح القدس في كل أعمالنا.
+      </p>
+    </section>
+
     <footer class="footer">
-      <div class="div-row" style="width:74%; margin:0 auto 2px;">
+      <div class="div-row" style="width:74%; margin:0 auto 4px;">
         <span class="line soft"></span>
         <span class="gem"></span>
         <span class="line soft"></span>
       </div>
       <p class="closing-text">
         بشفاعة والدة الإله القديسة العذراء مريم، والقديس مار يوحنا المعمدان، والقديس بولس الرسول،<br />
-        <span class="closing-amen">اسمعنا نحن عبيدك الخطاة القائلين: يا أبانا الذي في السموات. آمين.</span>
+        اسمعنا عندما ندعوك بالشكر قائلين: يا أبانا الذي في السموات. آمين.
       </p>
     </footer>
-  </main>
+
+    <div class="dots"><span class="dot"></span><span class="dot active"></span></div>
+  </section>
 
 </body>
 </html>
