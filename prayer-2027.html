@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صلاة نهاية وبداية العام 2026 - 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    @page {
+      size: 13.333in 7.5in;
+      margin: 0;
+    }
+
+    :root {
+      --bg-ivory: #fbf7ef;
+      --bg-cream: #efe5d1;
+      --navy: #14233b;
+      --navy-soft: #2c405e;
+      --gold: #a67d2d;
+      --gold-light: #ceb06c;
+      --quote-gold: #7f5a12;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 13.333in;
+      height: 7.5in;
+      margin: 0;
+      padding: 0;
+      background: var(--bg-ivory);
+      font-family: "Amiri", "Traditional Arabic", "Scheherazade New", "Times New Roman", serif;
+      color: var(--navy);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      overflow: hidden;
+    }
+
+    .page {
+      position: relative;
+      width: 13.333in;
+      height: 7.5in;
+      background:
+        radial-gradient(circle at 50% 48%, #fffdf8 0%, #faf4e7 65%, var(--bg-cream) 100%);
+      padding: 0.34in 0.56in 0.38in;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* الإطار الذهبي المزدوج الفخم */
+    .frame-outer {
+      position: absolute;
+      inset: 0.2in;
+      border: 2.2px solid var(--gold);
+      pointer-events: none;
+    }
+    .frame-inner {
+      position: absolute;
+      inset: 0.29in;
+      border: 1px solid var(--gold-light);
+      pointer-events: none;
+    }
+
+    .corner {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      border: 1.5px solid var(--gold);
+      background: var(--bg-ivory);
+      transform: rotate(45deg);
+      pointer-events: none;
+    }
+    .corner::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      background: var(--gold-light);
+    }
+    .corner.tl { top: calc(0.2in - 7.5px); left: calc(0.2in - 7.5px); }
+    .corner.tr { top: calc(0.2in - 7.5px); right: calc(0.2in - 7.5px); }
+    .corner.bl { bottom: calc(0.2in - 7.5px); left: calc(0.2in - 7.5px); }
+    .corner.br { bottom: calc(0.2in - 7.5px); right: calc(0.2in - 7.5px); }
+
+    /* الترويسة */
+    .header {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 2px;
+    }
+
+    .basmala {
+      font-size: 15.5px;
+      color: var(--navy-soft);
+      font-weight: 400;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 0;
+    }
+
+    .cross-head {
+      width: 36px;
+      height: 36px;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .title {
+      font-size: 34px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .years {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 3px;
+      direction: ltr;
+    }
+
+    .div-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 78%;
+      margin: 3px auto;
+    }
+    .div-row.inner {
+      width: 44%;
+      margin: 2px auto;
+    }
+    .line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .line.soft {
+      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+    }
+    .gem {
+      width: 6.5px;
+      height: 6.5px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+    .mini-cross {
+      width: 15px;
+      height: 15px;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* جسم الصلاة بعرض الصفحة بالكامل (سطور أفقية واضحة) */
+    .body-wrap {
+      width: 100%;
+      max-width: 12.1in;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      padding: 2px 0;
+    }
+
+    .stanza {
+      width: 100%;
+      font-size: 21.8px;
+      font-weight: 400;
+      line-height: 1.48;
+      color: var(--navy);
+    }
+
+    .quote {
+      font-weight: 700;
+      color: var(--quote-gold);
+    }
+
+    /* الختام */
+    .footer {
+      width: 100%;
+      max-width: 12.1in;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 4px;
+      padding-bottom: 2px;
+    }
+
+    .closing-text {
+      font-size: 20.5px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.45;
+    }
+    .closing-amen {
+      color: var(--quote-gold);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- رمز الصليب القبطي -->
+  <svg width="0" height="0" style="position:absolute;">
+    <defs>
+      <symbol id="coptic-cross" viewBox="0 0 100 100">
+        <g fill="currentColor">
+          <path d="M46 47 L43 22 C41 19 36 18 36 13 C36 9 40 7 44 10 C45 5 47 2 50 2 C53 2 55 5 56 10 C60 7 64 9 64 13 C64 18 59 19 57 22 L54 47 Z"/>
+          <path d="M46 53 L43 78 C41 81 36 82 36 87 C36 91 40 93 44 90 C45 95 47 98 50 98 C53 98 55 95 56 90 C60 93 64 91 64 87 C64 82 59 81 57 78 L54 53 Z"/>
+          <path d="M53 46 L78 43 C81 41 82 36 87 36 C91 36 93 40 90 44 C95 45 98 47 98 50 C98 53 95 55 90 56 C93 60 91 64 87 64 C82 64 81 59 78 57 L53 54 Z"/>
+          <path d="M47 46 L22 43 C19 41 18 36 13 36 C9 36 7 40 10 44 C5 45 2 47 2 50 C2 53 5 55 10 56 C7 60 9 64 13 64 C18 64 19 59 22 57 L47 54 Z"/>
+          <circle cx="50" cy="50" r="9.5"/>
+        </g>
+        <circle cx="50" cy="50" r="4.2" fill="#fbf7ef"/>
+        <circle cx="38" cy="38" r="2.2" fill="currentColor"/>
+        <circle cx="62" cy="38" r="2.2" fill="currentColor"/>
+        <circle cx="38" cy="62" r="2.2" fill="currentColor"/>
+        <circle cx="62" cy="62" r="2.2" fill="currentColor"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <main class="page">
+    <div class="frame-outer"></div>
+    <div class="frame-inner"></div>
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+
+    <!-- الترويسة -->
+    <header class="header">
+      <div class="basmala">بِسْمِ الآبِ وَالابْنِ وَالرُّوحِ الْقُدُسِ، الإِلَهُ الْوَاحِدُ، آمِين</div>
+      <div class="header-row">
+        <svg class="cross-head"><use href="#coptic-cross"/></svg>
+        <h1 class="title">صلاة نهاية وبداية العام</h1>
+        <svg class="cross-head"><use href="#coptic-cross"/></svg>
+      </div>
+      <div class="years">2026 &nbsp; • &nbsp; 2027</div>
+      <div class="div-row">
+        <span class="line"></span>
+        <span class="gem"></span>
+        <span class="line"></span>
+      </div>
+    </header>
+
+    <!-- نص الصلاة بعرض السطر بالكامل بدون عناوين وبفواصل بسيطة -->
+    <section class="body-wrap">
+      <p class="stanza">
+        نشكرك يا رب، لأنك أحييتنا حتى هذه اللحظة، ورافقَتنا مراحمك وعنايتك في كل يومٍ من العام الذي مضى.<br />
+        نشكرك على كل نعمةٍ وهبتنا إياها، وعلى كل ضيقةٍ حملتنا فيها، لأنك إلهنا الصالح الذي لا يترك أولاده أبداً.
+      </p>
+
+      <div class="div-row inner">
+        <span class="line soft"></span>
+        <svg class="mini-cross"><use href="#coptic-cross"/></svg>
+        <span class="line soft"></span>
+      </div>
+
+      <p class="stanza">
+        وها نحن نستقبل عاماً جديداً، فاجعله يا رب عاماً مباركاً، عاماً نقياً نرضيك فيه، تحلّ فيه بروحك القدوس وتشترك في العمل معنا.<br />
+        أمسك بأيدينا وقُد أفكارنا من أول العام إلى آخره، ولا تسمح أن نلوّثه بخطيةٍ أو ضعف، بل لنصمت نحن وتعمل أنت فينا،<br />
+        حتى نقول مع يوحنا البشير:
+        <span class="quote">«كلُّ شيءٍ به كان، وبغيره لم يكن شيءٌ ممّا كان».</span>
+      </p>
+
+      <div class="div-row inner">
+        <span class="line soft"></span>
+        <svg class="mini-cross"><use href="#coptic-cross"/></svg>
+        <span class="line soft"></span>
+      </div>
+
+      <p class="stanza">
+        وليكن هذا العام يا رب عاماً سعيداً، اطبع فيه بسمةً على كل وجه، وفرّح فيه كل قلب.<br />
+        ادخل بنعمتك في التجارب وأعطِ المجرَّبين معونةً، وأنعم على الكل بالسلام والراحة، ورزقاً للمعوزين، وشفاءً للمرضى، وعزاءً للحزانى.<br />
+        لسنا نسأل من أجل أنفسنا فقط بل من أجل الكل لأنهم لك؛<br />
+        من أجل كنيستك المقدسة وكلمتك لتصل إلى كل قلب، ومن أجل بلادنا وسلام العالم أجمع.
+      </p>
+
+      <div class="div-row inner">
+        <span class="line soft"></span>
+        <svg class="mini-cross"><use href="#coptic-cross"/></svg>
+        <span class="line soft"></span>
+      </div>
+
+      <p class="stanza">
+        اجعله يا رب عاماً مثمراً كلُّه خير، ولا تسمح أن تضيع فيه لحظةٌ واحدةٌ بلا فائدة؛<br />
+        املأ حياتنا وخدمتنا بنشاطٍ وبركةٍ وإنتاجٍ مقدس، وأعطنا شركة الروح القدس في كل أعمالنا.
+      </p>
+    </section>
+
+    <!-- الختام -->
+    <footer class="footer">
+      <div class="div-row" style="width:70%; margin:0 auto 2px;">
+        <span class="line soft"></span>
+        <span class="gem"></span>
+        <span class="line soft"></span>
+      </div>
+      <p class="closing-text">
+        بشفاعة والدة الإله القديسة العذراء مريم، والقديس مار يوحنا المعمدان، والقديس بولس الرسول، وجميع مصاف قديسيك،<br />
+        لك يا رب كل المجد والشكر والإكرام،
+        <span class="closing-amen">الآن وكل أوان وإلى دهر الداهرين. آمين.</span>
+      </p>
+    </footer>
+  </main>
+
+</body>
+</html>
